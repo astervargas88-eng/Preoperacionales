@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compras Olivos Ibagué - Nueva Solicitud</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="brand">
+        <img src="/img/logo.svg" alt="Más Vida para ti">
+        <div class="brand-title">
+          <strong>Compras Olivos Ibagué</strong>
+          <span>Gestión de solicitudes de compra</span>
+        </div>
+      </div>
+      <nav class="app-nav">
+        <a href="/index.html" class="active">Nueva solicitud</a>
+        <a href="/listado.html">Listado de solicitudes</a>
+      </nav>
+    </div>
+  </header>
+  <div class="brand-underline"></div>
+
+  <main class="container">
+    <div class="page-title">
+      <div>
+        <h1>Nueva solicitud de compra</h1>
+        <p>Diligencie los datos del bien o servicio a cotizar/comprar. El número de solicitud se genera automáticamente al guardar.</p>
+      </div>
+    </div>
+
+    <div id="alertError" class="alert alert-error"></div>
+
+    <form id="formSolicitud" novalidate>
+      <div class="card">
+        <h2>Datos generales</h2>
+        <div class="form-grid">
+          <div class="field" data-field="solicitante">
+            <label>Funcionario que efectúa la solicitud<span class="req">*</span></label>
+            <input type="text" name="solicitante" required maxlength="120" placeholder="Nombre completo">
+            <span class="error-msg">Este campo es obligatorio.</span>
+          </div>
+
+          <div class="field" data-field="fecha_solicitud">
+            <label>Fecha de solicitud<span class="req">*</span></label>
+            <input type="date" name="fecha_solicitud" required>
+            <span class="error-msg">Seleccione una fecha.</span>
+          </div>
+
+          <div class="field" data-field="tipo_solicitud">
+            <label>Tipo de solicitud/cotización<span class="req">*</span></label>
+            <select name="tipo_solicitud" required>
+              <option value="">Seleccione...</option>
+              <option value="Telefónica">Telefónica</option>
+              <option value="Correo">Correo</option>
+              <option value="Fax">Fax</option>
+              <option value="Personal">Personal</option>
+              <option value="Oficio">Oficio</option>
+            </select>
+            <span class="error-msg">Seleccione un tipo.</span>
+          </div>
+
+          <div class="field" data-field="no_req_sol">
+            <label>No. Req/Sol. (referencia interna)</label>
+            <input type="text" name="no_req_sol" maxlength="60" placeholder="Opcional">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Bien o servicio</h2>
+        <div class="form-grid">
+          <div class="field span-2" data-field="bien_servicio">
+            <label>Bien o servicio<span class="req">*</span></label>
+            <input type="text" name="bien_servicio" required maxlength="200" placeholder="Ej: Resma de papel carta, Mantenimiento aire acondicionado...">
+            <span class="error-msg">Este campo es obligatorio.</span>
+          </div>
+
+          <div class="field span-2">
+            <label>Características</label>
+            <textarea name="caracteristicas" maxlength="1000" placeholder="Marca, referencia, color, cantidad, unidad de medida, etc."></textarea>
+          </div>
+
+          <div class="field span-2">
+            <label>Especificaciones técnicas, adicionales y/o para instalación</label>
+            <textarea name="especificaciones" maxlength="1000"></textarea>
+          </div>
+
+          <div class="field">
+            <label>Imagen de referencia (opcional)</label>
+            <input type="file" name="imagen_referencia" accept="image/png,image/jpeg,image/webp,image/gif">
+            <span class="hint">Formatos JPG, PNG, WEBP o GIF. Máximo 5 MB.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Proveedor / contacto que cotiza</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>Proveedor/Contratista</label>
+            <input type="text" name="proveedor" maxlength="150">
+          </div>
+          <div class="field">
+            <label>Persona que cotiza</label>
+            <input type="text" name="persona_cotiza" maxlength="120">
+          </div>
+          <div class="field">
+            <label>No. Teléfono</label>
+            <input type="tel" name="telefono_cotiza" maxlength="30" placeholder="Ej: 3001234567">
+          </div>
+          <div class="field">
+            <label>Fecha y hora de la cotización</label>
+            <input type="datetime-local" name="fecha_hora_cotizacion">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Condiciones comerciales</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>Garantía</label>
+            <input type="text" name="garantia" maxlength="120" placeholder="Ej: 12 meses">
+          </div>
+
+          <div class="field" data-field="precio_iva_incluido">
+            <label>Precio IVA incluido</label>
+            <div class="price-wrap">
+              <span>$</span>
+              <input type="number" name="precio_iva_incluido" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <span class="error-msg">Ingrese un valor numérico válido.</span>
+          </div>
+
+          <div class="field">
+            <label>Descuento</label>
+            <input type="text" name="descuento" maxlength="60" placeholder="Ej: 10% ó $20.000">
+          </div>
+
+          <div class="field">
+            <label>Forma de pago</label>
+            <input type="text" name="forma_pago" maxlength="120" placeholder="Ej: Contado, Crédito 30 días, Transferencia">
+          </div>
+
+          <div class="field">
+            <label>Disponibilidad / fecha de entrega</label>
+            <input type="text" name="disponibilidad_entrega" maxlength="120" placeholder="Ej: Inmediata, 5 días hábiles">
+          </div>
+
+          <div class="field">
+            <label>Tiempo de ejecución</label>
+            <input type="text" name="tiempo_ejecucion" maxlength="120">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Observaciones</h2>
+        <div class="form-grid">
+          <div class="field span-2">
+            <textarea name="observaciones" maxlength="1000"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="reset" class="btn btn-outline">Limpiar formulario</button>
+        <button type="submit" class="btn btn-primary" id="btnGuardar">Guardar solicitud</button>
+      </div>
+    </form>
+
+    <section class="success-panel" id="successPanel">
+      <div class="icon">✓</div>
+      <h2>Solicitud registrada correctamente</h2>
+      <p>Número de solicitud asignado:</p>
+      <div class="consecutivo-big" id="consecutivoGenerado">COI-2026-00001</div>
+      <div class="actions">
+        <button class="btn btn-gold" id="btnNuevaSolicitud">Registrar otra solicitud</button>
+        <a class="btn btn-outline" href="/listado.html">Ir al listado</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">Compras Olivos Ibagué &mdash; Más Vida para ti</footer>
+
+  <script src="/js/nueva-solicitud.js"></script>
+</body>
+</html>

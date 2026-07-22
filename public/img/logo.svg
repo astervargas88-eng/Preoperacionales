@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Más Vida para ti</title>
+  <defs>
+    <style>
+      .brand-text {
+        font-family: 'Arial Rounded MT Bold', 'Segoe UI', Arial, sans-serif;
+        fill: #1F2C5C;
+      }
+    </style>
+  </defs>
+
+  <!-- Yellow connective line (behind the letters) -->
+  <path d="M170,700 C 230,430 470,270 660,300 C 820,325 940,420 1080,400 C 1230,380 1330,300 1430,340"
+        fill="none" stroke="#F5B301" stroke-width="34" stroke-linecap="round"/>
+  <path d="M330,1060 C 470,1180 760,1230 980,1150 C 1140,1090 1230,980 1360,970"
+        fill="none" stroke="#F5B301" stroke-width="34" stroke-linecap="round"/>
+
+  <!-- Yellow nodes -->
+  <circle cx="600" cy="290" r="58" fill="#F5B301"/>
+  <circle cx="1300" cy="1080" r="58" fill="#F5B301"/>
+
+  <!-- Más -->
+  <text x="150" y="430" class="brand-text" font-size="150" font-weight="800">Más</text>
+
+  <!-- VIDA -->
+  <text x="800" y="980" text-anchor="middle" class="brand-text" font-size="480" font-weight="900" letter-spacing="-8">VIDA</text>
+
+  <!-- para ti -->
+  <text x="620" y="1300" class="brand-text" font-size="150" font-weight="700">para ti</text>
+</svg>

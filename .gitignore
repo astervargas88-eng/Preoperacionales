@@ -1,0 +1,8 @@
+node_modules/
+db/compras.db
+db/compras.db-shm
+db/compras.db-wal
+uploads/*
+!uploads/.gitkeep
+npm-debug.log*
+.DS_Store

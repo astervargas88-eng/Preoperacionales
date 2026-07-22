@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compras Olivos Ibagué - Listado de Solicitudes</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="brand">
+        <img src="/img/logo.svg" alt="Más Vida para ti">
+        <div class="brand-title">
+          <strong>Compras Olivos Ibagué</strong>
+          <span>Gestión de solicitudes de compra</span>
+        </div>
+      </div>
+      <nav class="app-nav">
+        <a href="/index.html">Nueva solicitud</a>
+        <a href="/listado.html" class="active">Listado de solicitudes</a>
+      </nav>
+    </div>
+  </header>
+  <div class="brand-underline"></div>
+
+  <main class="container">
+    <div class="page-title">
+      <div>
+        <h1>Listado de solicitudes</h1>
+        <p>Consulte, filtre y actualice el estado de las solicitudes registradas.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" id="btnExportar">Exportar CSV</button>
+    </div>
+
+    <div class="card">
+      <h2>Filtros</h2>
+      <div class="filters">
+        <div class="field">
+          <label>Buscar</label>
+          <input type="text" id="fQ" placeholder="Consecutivo, solicitante, bien/servicio, proveedor...">
+        </div>
+        <div class="field">
+          <label>Tipo</label>
+          <select id="fTipo">
+            <option value="">Todos</option>
+            <option value="Telefónica">Telefónica</option>
+            <option value="Correo">Correo</option>
+            <option value="Fax">Fax</option>
+            <option value="Personal">Personal</option>
+            <option value="Oficio">Oficio</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Estado</label>
+          <select id="fEstado">
+            <option value="">Todos</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="Aprobada">Aprobada</option>
+            <option value="Rechazada">Rechazada</option>
+            <option value="Completada">Completada</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Desde</label>
+          <input type="date" id="fDesde">
+        </div>
+        <div class="field">
+          <label>Hasta</label>
+          <input type="date" id="fHasta">
+        </div>
+        <div class="filters-actions">
+          <button class="btn btn-outline btn-sm" id="btnLimpiarFiltros">Limpiar</button>
+          <button class="btn btn-primary btn-sm" id="btnBuscar">Buscar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Resultados (<span id="totalResultados">0</span>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Consecutivo</th>
+              <th>Fecha</th>
+              <th>Solicitante</th>
+              <th>Bien o servicio</th>
+              <th>Proveedor</th>
+              <th>Precio</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaBody">
+          </tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state" style="display:none;">No hay solicitudes que coincidan con los filtros.</div>
+      <div class="pagination">
+        <button class="btn btn-outline btn-sm" id="btnAnterior">&laquo; Anterior</button>
+        <span id="paginaInfo">Página 1</span>
+        <button class="btn btn-outline btn-sm" id="btnSiguiente">Siguiente &raquo;</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">Compras Olivos Ibagué &mdash; Más Vida para ti</footer>
+
+  <!-- Modal de detalle -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitulo">Detalle de solicitud</h2>
+        <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
+      </div>
+      <dl class="detail-grid" id="modalDetalle"></dl>
+      <div class="modal-footer">
+        <div class="estado-update">
+          <label for="modalEstado" style="font-weight:600; font-size:0.85rem;">Estado:</label>
+          <select id="modalEstado">
+            <option value="Pendiente">Pendiente</option>
+            <option value="Aprobada">Aprobada</option>
+            <option value="Rechazada">Rechazada</option>
+            <option value="Completada">Completada</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="btnActualizarEstado">Actualizar</button>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btnImprimir">Imprimir</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/listado.js"></script>
+</body>
+</html>
